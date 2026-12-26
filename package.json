@@ -2,6 +2,7 @@
   "name": "langsubs",
   "version": "0.2.3",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Dual subtitles for YouTube and Netflix, coloured by what you know in Anki",
   "scripts": {

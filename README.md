@@ -71,3 +71,8 @@ the card is added without it and tells you.
 [lamejs](https://github.com/gideonstele/lamejs) (LGPL-3.0) makes the MP3s.
 [UniDic](https://clrd.ninjal.ac.jp/unidic/) (BSD/LGPL/GPL), [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html)
 © EDRDG (CC BY-SA 4.0), frequencies from [Jiten](https://jiten.moe).
+
+## Licence
+
+The code in this repository is under the [MIT licence](LICENSE). That does not cover lamejs or the dictionary data,
+which are not in the repository but do end up in a built extension; they keep the licences named above.
