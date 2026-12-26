@@ -1,0 +1,14 @@
+<!doctype html><title>x</title><style>body{margin:0;background:#000}</style><video id=v width=640 height=360></video><script>
+const b=s=>Uint8Array.from(s.match(/../g),h=>parseInt(h,16)),b64=a=>btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const KID=b('0123456789abcdef0123456789abcdef'),KEY=b('00112233445566778899aabbccddeeff');
+window.start=async name=>{const v=document.querySelector('video'),prot=name!=='plain';
+ if(prot){const types=[{initDataTypes:['keyids'],videoCapabilities:[{contentType:'video/mp4; codecs="avc1.64001e"'}],audioCapabilities:[{contentType:'audio/mp4; codecs="mp4a.40.2"'}]}];
+  const k=await(await navigator.requestMediaKeySystemAccess('org.w3.clearkey',types)).createMediaKeys();await v.setMediaKeys(k);
+  const s=k.createSession();s.onmessage=()=>s.update(new TextEncoder().encode(JSON.stringify({keys:[{kty:'oct',kid:b64(KID),k:b64(KEY)}],type:'temporary'})));
+  await s.generateRequest('keyids',new TextEncoder().encode(JSON.stringify({kids:[b64(KID)]})));}
+ const m=new MediaSource();v.src=URL.createObjectURL(m);await new Promise(r=>m.onsourceopen=r);
+ const parts=prot?[['-v','avc1.64001e'],['-a','mp4a.40.2']]:[['','avc1.64001e, mp4a.40.2']];
+ const add=parts.map(([part,codecs])=>[part,m.addSourceBuffer(`${part==='-a'?'audio':'video'}/mp4; codecs="${codecs}"`)]);
+ for(const [part,sb] of add){sb.appendBuffer(await(await fetch(name+part+'.mp4')).arrayBuffer());await new Promise(r=>sb.onupdateend=r);}
+ v.onerror=()=>console.log('media error',v.error.message);await v.play();};
+</script>

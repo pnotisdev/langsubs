@@ -1,0 +1,13 @@
+/* The page itself: our subtitles replace the player's, and a docked list takes width from the player. */
+html.langsubs-active .ytp-caption-window-container,
+html.langsubs-active .player-timedtext { display: none !important; }
+html.langsubs-docked ytd-watch-flexy #full-bleed-container { width: calc(100% - var(--langsubs-dock)) !important; max-width: none !important; }
+html.langsubs-docked [data-langsubs-stage] { width: calc(100% - var(--langsubs-dock)) !important; min-width: 0 !important; }
+langsubs-panel[data-mode="inline"] { display: block; margin-bottom: 16px; }
+langsubs-panel[data-mode="dock"] { display: block; right: 0; z-index: 2020; }
+langsubs-overlay { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+langsubs-popup { position: fixed; inset: 0 auto auto 0; z-index: 2147483000; }
+/* While a picture is taken from the tab, only the video shows. The pixel
+   makes Firefox look again at whether its “Pop out this video” button belongs there (capture.js). */
+html.langsubs-shot * { visibility: hidden !important; transition: none !important; }
+html.langsubs-shot video { visibility: visible !important; box-sizing: border-box !important; padding-right: 1px !important; }

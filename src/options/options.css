@@ -1,0 +1,35 @@
+:root { color-scheme: dark; --bg: #131417; --raised: #1c1e23; --line: #2b2e35; --text: #f1f2f4; --dim: #a0a5b0; --accent: #3b78d8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", Roboto, "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { margin: 0; font-size: 28px; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+p { margin: 0 0 12px; color: var(--dim); }
+section { margin-top: 20px; padding: 20px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; }
+label { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+label small { display: block; color: var(--dim); font-size: 13px; }
+input, select, button { font: inherit; color: inherit; }
+input:not([type="checkbox"], [type="range"], [type="color"]), select { width: 320px; max-width: 58%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+input[type="number"] { width: 110px; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+input[type="range"] { width: 240px; accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.status { margin: 0 0 6px; }
+.status.good { color: #7fdc8e; }
+.status.bad { color: #ff8f8f; }
+.type { display: grid; grid-template-columns: 24px minmax(0, 1fr) 190px; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.type select { width: 100%; max-width: none; }
+.type small { grid-column: 2 / -1; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.type .modes { grid-column: 2 / -1; display: flex; gap: 18px; }
+.type .modes label { min-height: 0; gap: 7px; justify-content: start; font-size: 13.5px; }
+.type:not(.on) :is(.modes, select) { visibility: hidden; height: 0; padding: 0; border: 0; }
+.colors { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.colors label { gap: 8px; }
+.colors input { width: 34px; height: 26px; padding: 0; border: 0; background: none; }
+.marks { display: flex; flex-wrap: wrap; gap: 8px; color: var(--dim); }
+.marks button { background: var(--bg); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; cursor: pointer; color: var(--text); }
+.marks button:hover { border-color: #ff8f8f; }
+.marks small { color: var(--dim); }
+footer { margin-top: 24px; color: var(--dim); font-size: 13px; }
+a { color: #86b3ff; }
+@media (max-width: 560px) { label { flex-wrap: wrap; padding: 6px 0; } input:not([type="checkbox"], [type="range"], [type="color"], [type="number"]), select { width: 100%; max-width: none; } .type { grid-template-columns: 24px 1fr; } .type select { grid-column: 2; } }

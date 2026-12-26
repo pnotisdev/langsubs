@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>langsubs settings</title>
+<link rel="stylesheet" href="options.css">
+<main>
+  <h1>langsubs</h1>
+  <p class="lead">Dual subtitles for YouTube and Netflix, coloured by what you know in Anki. Changes are saved as you make them.</p>
+
+  <section>
+    <h2>Anki</h2>
+    <label><span>AnkiConnect address</span><input id="url" type="url" spellcheck="false"></label>
+    <p id="status" class="status" role="status">Connecting…</p>
+    <label><span>A word is known from <small>card interval in days</small></span><input id="knownInterval" type="number" min="1" max="36500"></label>
+    <label><span>Only these cards <small>optional Anki search, such as deck:日本語</small></span><input id="search" type="text" spellcheck="false"></label>
+  </section>
+
+  <section>
+    <h2>Note types with words</h2>
+    <p>Choose the note types that count, and the field holding the word. “Word list” is for a field that lists every word of a sentence. “Words only” skips notes whose field holds a whole sentence.</p>
+    <div id="noteTypes" class="types"></div>
+  </section>
+
+  <section>
+    <h2>New cards</h2>
+    <p>Used by the “+ Anki” button on a word. Nothing is added to Anki until you press it. Sentence audio plays the line once to record it. Word audio asks JapanesePod101 for the word; choose “—” for that field if you don't want that.</p>
+    <label><span>Deck</span><select id="deck"></select></label>
+    <label><span>Note type</span><select id="model"></select></label>
+    <div id="fields"></div>
+    <label><span>Tags</span><input id="tags" type="text" spellcheck="false"></label>
+  </section>
+
+  <section>
+    <h2>Look</h2>
+    <div id="colors" class="colors"></div>
+    <label><span>Colour known words</span><input id="colorKnown" type="checkbox"></label>
+    <label><span>List width beside the video</span><input id="panelWidth" type="range" min="280" max="640" step="10"></label>
+    <label><span>Translation language <small>language code, such as en or sv</small></span><input id="translationLanguage" type="text" maxlength="8" spellcheck="false"></label>
+    <label><span>Show langsubs on videos</span><input id="enabled" type="checkbox"></label>
+  </section>
+
+  <section>
+    <h2>Words you marked</h2>
+    <div id="marks" class="marks"></div>
+  </section>
+
+  <footer>Dictionary: <a href="https://www.edrdg.org/jmdict/j_jmdict.html">JMdict</a> © EDRDG, CC BY-SA 4.0. Tokenizer data: <a href="https://clrd.ninjal.ac.jp/unidic/">UniDic</a>. Frequencies: <a href="https://jiten.moe">Jiten</a>.</footer>
+</main>
+<script src="options.js"></script>
+</html>

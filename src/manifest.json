@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "langsubs",
+  "version": "0.2.3",
+  "description": "Dual subtitles for YouTube and Netflix, coloured by what you know in Anki, with cards from what you watch.",
+  "browser_specific_settings": { "gecko": {
+    "id": "langsubs@immersion.local", "strict_min_version": "140.0",
+    "data_collection_permissions": { "required": ["websiteContent"] }
+  } },
+  "permissions": ["<all_urls>", "storage", "unlimitedStorage"],
+  "background": { "scripts": ["background.js"], "persistent": true },
+  "browser_action": { "default_title": "langsubs settings", "default_icon": "icons/48.png" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*"], "js": ["page-youtube.js"], "world": "MAIN" },
+    { "matches": ["https://www.netflix.com/*"], "js": ["page-netflix.js"], "world": "MAIN" },
+    { "matches": ["https://www.youtube.com/*", "https://www.netflix.com/*"], "js": ["content.js"], "css": ["page.css"] }
+  ]
+}

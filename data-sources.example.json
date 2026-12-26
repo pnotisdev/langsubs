@@ -1,0 +1,5 @@
+{
+  "unidic": "path to the dicdir folder of the unidic-lite Python package (pip install unidic-lite)",
+  "jmdict": "path to JMdict.xml or JMdict_e.xml (http://www.edrdg.org/jmdict/edict_doc.html)",
+  "frequency": "optional: a Yomitan frequency dictionary .zip, such as Jiten (Anime) from https://jiten.moe"
+}

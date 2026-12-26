@@ -1,0 +1,19 @@
+{
+  "name": "langsubs",
+  "version": "0.2.3",
+  "private": true,
+  "type": "module",
+  "description": "Dual subtitles for YouTube and Netflix, coloured by what you know in Anki",
+  "scripts": {
+    "data": "node tools/build-data.mjs",
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "package": "npm run build && npx --yes web-ext@10 build --source-dir dist --artifacts-dir packages --overwrite-dest --filename langsubs-{version}.zip",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0"
+  }
+}
